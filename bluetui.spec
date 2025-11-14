@@ -1,10 +1,10 @@
 %global debug_package %{nil}
 
 Name:		bluetui
-Version:	0.7.1
+Version:	0.8.0
 Release:	1
 Source0:	https://github.com/pythops/bluetui/archive/v%{version}/%{name}-%{version}.tar.gz
-Source1:    %{name}-%{version}-vendor.tar.gz
+Source1:	%{name}-%{version}-vendor.tar.gz
 Summary:	TUI for managing bluetooth on Linux
 URL:		https://github.com/pythops/bluetui
 License:	GPL-3.0
@@ -12,7 +12,8 @@ Group:		Network/Bluetooth
 
 BuildRequires:	cargo
 BuildRequires:	pkgconfig(dbus-1)
-
+BuildRequires:	rust-packaging
+BuildRequires:  rust-srpm-macros
 %description
 %summary
 
