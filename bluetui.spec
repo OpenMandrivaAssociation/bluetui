@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:		bluetui
-Version:	0.8.0
+Version:	0.8.1
 Release:	1
 Source0:	https://github.com/pythops/bluetui/archive/v%{version}/%{name}-%{version}.tar.gz
 Source1:	%{name}-%{version}-vendor.tar.gz
@@ -36,9 +36,13 @@ cargo build --release --offline --frozen
 %install
 install -dm0755 %{buildroot}%{_bindir}
 install -Dm0755 target/release/%{name} %{buildroot}%{_bindir}/
-install -Dm0664 %{name}.desktop -t %{buildroot}%{_datadir}/applications
+# install -Dm0664 %{name}.desktop -t %{buildroot}%{_datadir}/applications
+
+%check
+cargo test --frozen
 
 %files
+%doc Readme.md
 %license LICENSE
 %{_bindir}/%{name}
-%{_datadir}/applications/%{name}.desktop
+# %{_datadir}/applications/%{name}.desktop
